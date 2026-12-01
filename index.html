@@ -111,6 +111,14 @@ td.pv{overflow-wrap:anywhere}
 .links .nm{flex:1;font-weight:600;min-width:8em}
 .payrow{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.shop{margin:-8px 0 16px}.shop a{font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dulse);background:rgba(255,253,250,.82);padding:6px 10px;text-underline-offset:3px}
+.giftidea{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;margin:18px 0 6px;padding:18px;border:1px solid var(--line);background:var(--bg)}
+.giftidea h3{margin:0 0 6px}.giftidea p{margin:0 0 12px}.giftidea .hint{margin:8px 0 0}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.swatch{position:relative;height:110px}
+.swatch span{position:absolute;width:78px;height:78px;background:var(--speck),#e4ddd6;background-size:160px;box-shadow:0 6px 14px rgba(35,28,33,.18)}
+.swatch span:first-child{left:0;top:0}.swatch span:last-child{left:34px;top:28px;background-position:60px 40px}
+@media(max-width:600px){.giftidea{grid-template-columns:minmax(0,1fr)}.swatch{height:100px}}
 .foot{color:var(--mute);font-size:13px;letter-spacing:.04em;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
 @media(max-width:820px){.cfg{grid-template-columns:repeat(2,minmax(0,1fr))}.cfg .grow,.cfg .span4{grid-column:1/-1}.totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.repf,.payrow{grid-template-columns:minmax(0,1fr)}.repf .btn,.addrow .btn{margin-bottom:0}.jl{white-space:normal}.amt{width:100%}}
@@ -147,6 +155,7 @@ td.pv{overflow-wrap:anywhere}
         <p class="giftee" id="rvName"></p>
         <p class="wish" id="rvWish"></p>
         <p class="fine" id="rvFine"></p>
+        <p class="shop" id="rvShop"><a href="https://themarblis.com/products/urchinite-coaster-set" target="_blank" rel="noopener">Gift idea: Urchinite coaster set</a></p>
         <div class="row"><button class="btn" id="rvClose" type="button">Got it, hide it</button></div>
       </div>
     </div>
@@ -160,6 +169,15 @@ td.pv{overflow-wrap:anywhere}
     <h2 id="invT">Your invite</h2>
     <p class="sub" id="invSub"></p>
     <div class="facts" id="invFacts"></div>
+    <div class="giftidea">
+      <div class="swatch" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h3>Gift idea</h3>
+        <p>An Urchinite coaster set: honed 4&Prime; tiles made from purple sea urchin shells harvested at kelp restoration sites, handcrafted in California. Sets of 2 or 4.</p>
+        <a class="btn" href="https://themarblis.com/products/urchinite-coaster-set" target="_blank" rel="noopener">Shop the coaster set</a>
+        <p class="hint">Opens our shop in a new tab: themarblis.com</p>
+      </div>
+    </div>
     <div id="payBox" hidden>
       <h3>Get paid back</h3>
       <p class="sub">Once you've bought your gift, send the organizer this note so they can reimburse you.</p>
@@ -643,8 +661,8 @@ function showReveal(practice){
   if(practice){
     $('rvK').textContent='Practice catch!';$('rvName').textContent='Nicely netted';
     $('rvWish').textContent=mode()==='done'?'That one was a decoy. Your real giftee is under "Peek at my giftee".':inv?'That one was a decoy. Press Start hunting to catch your real one.':'That one was a decoy. Your real urchin is waiting in the link from your organizer.';
-    $('rvFine').textContent='';
-  }else{
+    $('rvFine').textContent='';$('rvShop').hidden=true;
+  }else{$('rvShop').hidden=false;
     $('rvK').textContent="You're the secret Santa for";
     $('rvName').textContent=inv.t;
     $('rvWish').textContent=inv.w?'Wishlist: '+inv.w:'No wishlist given. Time to get creative!';
